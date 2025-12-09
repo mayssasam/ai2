@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.container {
+  max-width: 400px;
+  margin: 40px auto;
+  font-family: Arial, sans-serif;
+}
+
+.pricing-card {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  padding: 20px;
+  transition: 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.price {
+  font-size: 20px;
+  color: #1a8b1a;
+  margin-bottom: 15px;
+}
+
+.features {
+  list-style: none;
+  padding-left: 0;
+}
+
+.features li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.btn {
+  background: royalblue;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.btn:hover {
+  background: darkblue;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+// Reusable Component
+function PricingCard({ title, price, features }) {
+  return `
+    <div class="pricing-card">
+      <h2 class="title">${title}</h2>
+      <p class="price">${price}</p>
+
+      <ul class="features">
+        ${features.map(f => `<li>${f}</li>`).join("")}
+      </ul>
+
+      <button class="btn">Start Trial</button>
+    </div>
+  `;
+}
+
+// Inject Component
+document.getElementById("app").innerHTML =
+  PricingCard({
+    title: "Basic Plan",
+    price: "$9.99 / month",
+    features: ["1 GB Storage", "Basic Support", "All Core Features"]
+  });
+</script>
+
+</body>
+</html>
